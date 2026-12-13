@@ -133,7 +133,7 @@ main{position:relative;z-index:2}
 .ev.open .more{color:var(--rose)}
 </style>
 <section class="wrap reveal"><div class="mod">
-  <div class="mhead"><span class="id">[00]</span><span>Registro de origen</span><span class="sp"></span><span class="tag">● 6 eventos</span></div>
+  <div class="mhead"><span>Registro de origen</span><span class="sp"></span><span class="tag">● 6 eventos</span></div>
   <div class="mbody"><div class="tl" id="tl">
     <div class="ev"><div class="st">evento 001 · el cine</div><h3>Fran me llevó al cine con ustedes</h3><span class="more">+ abrir registro</span><p>Ahí fue la primera vez. Ni idea tenía yo de que ese plan cualquiera, de esos que uno acepta sin pensarlo, iba a ser el primer commit de todo esto.</p></div>
     <div class="ev"><div class="st">evento 002 · los tacos</div><h3>El fin de semana siguiente hice tacos</h3><span class="more">+ abrir registro</span><p>Los invité a todos a casa de Fran. Yo cocinando, ustedes llegando. Si lo pienso bien, nos conocimos como nos gusta vivir: con comida de por medio y gente querida alrededor.</p></div>
@@ -163,7 +163,7 @@ main{position:relative;z-index:2}
 .card.m .bar i{background:linear-gradient(90deg,#c41f3f,var(--rose));box-shadow:0 0 10px rgba(255,46,76,.5)}
 </style>
 <section class="wrap reveal"><div class="mod">
-  <div class="mhead"><span class="id">[01]</span><span>Perfiles de usuario</span><span class="sp"></span><span class="tag">● 2 conectados</span></div>
+  <div class="mhead"><span>Perfiles de usuario</span><span class="sp"></span><span class="tag">● 2 conectados</span></div>
   <div class="mbody"><div class="pf">
     <div class="card j">
       <div class="av">usuario_01 · admin del corazón</div><h4>Jesús</h4>
@@ -189,13 +189,13 @@ main{position:relative;z-index:2}
 <!-- ======== MÉTRICAS ======== -->
 <style>
 .mt{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.tile{border:1px solid var(--line);border-radius:9px;padding:15px;background:rgba(255,255,255,.65);text-align:left}
-.tile .v{font-family:var(--mono);font-size:26px;font-weight:800;color:#3a1222;line-height:1;text-shadow:0 0 18px rgba(255,92,138,.35)}
+.tile{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:9px;padding:15px;background:rgba(255,255,255,.65);text-align:left}
+.tile .v{font-family:var(--mono);font-size:clamp(16px,1.5vw,24px);overflow-wrap:anywhere;font-weight:800;color:#3a1222;line-height:1;text-shadow:0 0 18px rgba(255,92,138,.35)}
 .tile .v small{font-size:13px;color:var(--cy);font-weight:400}
 .tile .k{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;margin-top:9px;line-height:1.6}
 </style>
 <section class="wrap reveal"><div class="mod">
-  <div class="mhead"><span class="id">[02]</span><span>Métricas del sistema</span><span class="sp"></span><span class="tag">● en vivo</span></div>
+  <div class="mhead"><span>Métricas del sistema</span><span class="sp"></span><span class="tag">● en vivo</span></div>
   <div class="mbody"><div class="mt">
     <div class="tile"><div class="v" id="m1">0</div><div class="k">Latidos tuyos desde que somos novios</div></div>
     <div class="tile"><div class="v" id="m2">0</div><div class="k">Minutos juntos en el mismo mundo</div></div>
@@ -220,7 +220,7 @@ main{position:relative;z-index:2}
 .gnav button:hover{background:rgba(255,92,138,.12)}
 </style>
 <section class="wrap reveal"><div class="mod">
-  <div class="mhead"><span class="id">[03]</span><span>Archivo visual</span><span class="sp"></span><span class="tag">● 18 registros</span></div>
+  <div class="mhead"><span>Archivo visual</span><span class="sp"></span><span class="tag">● 18 registros</span></div>
   <div class="mbody">
     <div class="gal" id="gal">
       <figure class="sh"><span class="ix">IMG_001</span><img src="fotos/pizza-01.jpg" alt="Nosotros en una cena de pizza con luces rojas" decoding="async"><figcaption class="ov">Pizza, lucecitas y tú del otro lado de la mesa. Mi plan favorito no necesita nada más.</figcaption></figure>
@@ -258,7 +258,7 @@ main{position:relative;z-index:2}
 .lnk:hover{background:rgba(255,46,76,.12);box-shadow:0 0 24px rgba(255,46,76,.25)}
 </style>
 <section class="wrap reveal"><div class="mod">
-  <div class="mhead"><span class="id">[04]</span><span>Nuestra frecuencia</span><span class="sp"></span><span class="tag">● 13.12.2025</span></div>
+  <div class="mhead"><span>Nuestra frecuencia</span><span class="sp"></span><span class="tag">● 13.12.2025</span></div>
   <div class="mbody">
     <div class="freq" id="freq" aria-hidden="true"></div>
     <div class="song">
@@ -288,7 +288,7 @@ main{position:relative;z-index:2}
 .chips button:hover{background:rgba(255,92,138,.18)}
 </style>
 <section class="wrap reveal"><div class="mod">
-  <div class="mhead"><span class="id">[05]</span><span>Terminal</span><span class="sp"></span><span class="tag">● escribe algo</span></div>
+  <div class="mhead"><span>Terminal</span><span class="sp"></span><span class="tag">● escribe algo</span></div>
   <div class="mbody">
     <div class="term">
       <div class="tbar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>mafer@nosotros ~ %</span></div>
@@ -311,7 +311,7 @@ main{position:relative;z-index:2}
 .letter .sig{color:var(--rose);font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:26px}
 </style>
 <section class="wrap reveal"><div class="mod">
-  <div class="mhead"><span class="id">[06]</span><span>Mensaje cifrado</span><span class="sp"></span><span class="tag">● acceso: jesús</span></div>
+  <div class="mhead"><span>Mensaje cifrado</span><span class="sp"></span><span class="tag">● acceso: jesús</span></div>
   <div class="mbody enc">
     <div id="encwrap"><p style="font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.1em;margin:0 0 20px">archivo protegido · 1 destinatario autorizado</p><button class="encbtn" id="encbtn">⬢ Descifrar mensaje</button></div>
     <div class="letter" id="letter"></div>
