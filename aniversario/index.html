@@ -58,6 +58,7 @@ a{color:var(--cy)}
     <div id="bootbar"><div id="bootfill"></div></div>
     <div id="ready"><div class="r1">SISTEMA LISTO</div><div class="r2">Hola, Jesús.<br>Ella te hizo esto.</div></div>
     <button id="bootbtn">▶ Iniciar sistema</button>
+    <audio id="cancion" src="cancion.mp3" preload="auto" loop playsinline></audio>
   </div>
 </div>
 
@@ -364,6 +365,7 @@ function step(){
 }
 setTimeout(step,500);
 $("#bootbtn").addEventListener("click",function(){
+  var au=document.getElementById("cancion");au.volume=1;var p=au.play();if(p&&p.catch)p.catch(function(){});
   $("#boot").classList.add("gone");
   $("#app").classList.add("on");
   setTimeout(function(){document.querySelectorAll(".bar i").forEach(function(b){b.style.width=b.dataset.w+"%"})},700);
