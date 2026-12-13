@@ -39,11 +39,24 @@ a{color:var(--cy)}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 rgba(255,92,138,0)}50%{box-shadow:0 0 26px rgba(255,92,138,.35)}}
 .cursor{display:inline-block;width:8px;height:14px;background:var(--cy);vertical-align:-2px;animation:bk .9s steps(2) infinite}
 @keyframes bk{50%{opacity:0}}
+#boot{overflow-y:auto;justify-content:flex-start}
+#bootbox{margin:auto;text-align:center;width:min(720px,100%)}
+#mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+#mosaic div{aspect-ratio:1;border-radius:7px;background-size:cover;background-position:center;opacity:0;transform:translateY(-40px) scale(.5) rotate(-8deg);transition:transform .55s cubic-bezier(.2,.9,.3,1.35),opacity .4s;box-shadow:0 6px 18px rgba(214,51,108,.25)}
+#mosaic div.in{opacity:1;transform:none}
+#bootpct{margin-top:16px;color:var(--dim);font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+#ready{max-height:0;opacity:0;overflow:hidden;transition:max-height .8s ease,opacity .8s ease,margin .8s}
+#ready.on{max-height:320px;opacity:1;margin-top:18px}
+#ready .r1{font-family:var(--mono);font-size:clamp(13px,2vw,16px);letter-spacing:.35em;color:var(--cy);font-weight:600}
+#ready .r2{font-family:var(--disp);font-size:clamp(32px,7vw,58px);font-weight:700;line-height:1.15;color:var(--txt);margin-top:12px}
+#boot.done #bootpct,#boot.done #bootbar{display:none}
 </style>
 <div id="boot">
   <div id="bootbox">
-    <div id="bootlog"></div>
+    <div id="mosaic"></div>
+    <div id="bootpct">armando recuerdos · <span id="pct">0</span>%</div>
     <div id="bootbar"><div id="bootfill"></div></div>
+    <div id="ready"><div class="r1">SISTEMA LISTO</div><div class="r2">Hola, Jesús.<br>Ella te hizo esto.</div></div>
     <button id="bootbtn">▶ Iniciar sistema</button>
   </div>
 </div>
@@ -336,27 +349,20 @@ footer b{color:var(--rose)}
 var $=function(s){return document.querySelector(s)};
 
 /* ---------- BOOT ---------- */
-var lines=[
- ["Inicializando SISTEMA_NOSOTROS v1.0...",120],
- ["Montando unidad /corazon ......... <b>OK</b>",180],
- ["Cargando módulo recuerdos.dll .... <b>OK</b>",180],
- ["Buscando usuarios conectados .....",220],
- ["  &gt; usuario_01: <b>JESÚS</b> ... autenticado",160],
- ["  &gt; usuario_02: <b>MAFER</b> ... autenticada",160],
- ["Sincronizando con 13.12.2025 ..... <b>OK</b>",200],
- ["Verificando integridad del amor ..",260],
- ["  &gt; resultado: <i>100% · sin errores</i>",200],
- ["Preparando regalo de aniversario .",240],
- ["<b>SISTEMA LISTO.</b> Hola, Jesús. Ella te hizo esto.",300]
-];
-var log=$("#bootlog"),fill=$("#bootfill"),i=0;
+var fotos=["pizza-01","pizza-02","cena-burger","casa","estadio-pizza","estadio","estadio-noche","selfie-noche-01","selfie-noche-02","halloween-espejo","halloween-circo","halloween-baile","halloween-beso","halloween-bar","cine","evento","familia","khaleesi"];
+var mos=$("#mosaic"),fill=$("#bootfill"),pct=$("#pct"),i=0;
+fotos.forEach(function(f){var d=document.createElement("div");d.style.backgroundImage="url(fotos/"+f+".jpg)";mos.appendChild(d)});
 function step(){
-  if(i>=lines.length){$("#bootbtn").classList.add("on");return}
-  var d=document.createElement("div");d.className="bl";d.innerHTML=lines[i][0];log.appendChild(d);
-  fill.style.width=Math.round(((i+1)/lines.length)*100)+"%";
-  var t=lines[i][1];i++;setTimeout(step,t);
+  var tiles=mos.children;
+  if(i>=tiles.length){
+    setTimeout(function(){$("#boot").classList.add("done");$("#ready").classList.add("on");
+      setTimeout(function(){$("#bootbtn").classList.add("on")},1100)},400);
+    return}
+  tiles[i].classList.add("in");i++;
+  var p=Math.round(i/tiles.length*100);fill.style.width=p+"%";pct.textContent=p;
+  setTimeout(step,190);
 }
-setTimeout(step,420);
+setTimeout(step,500);
 $("#bootbtn").addEventListener("click",function(){
   $("#boot").classList.add("gone");
   $("#app").classList.add("on");
