@@ -130,7 +130,7 @@ export const MEDITACIONES = [
     descripcion:
       'Un ejercicio para acompañar el dolor que todavía duele: reconocerlo, ' +
       'darle un lugar y dejar de pelearte con él.',
-    archivo: 'assets/audio/alivio-del-dolor-emocional.mp3',
+    archivo: '../assets/audio/alivio-del-dolor-emocional.mp3',
     soundcloud: 'https://soundcloud.com/ser-integral/ejercicio-alivio-del-dolor',
     portada: '',
   },

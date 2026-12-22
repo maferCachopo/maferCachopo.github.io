@@ -133,7 +133,7 @@ export function iniciarReproductor() {
     tipo.textContent = pista.tipo;
     titulo.textContent = pista.titulo;
     desc.textContent = pista.descripcion || '';
-    portada.src = pista.portada || 'assets/img/isotipo.png';
+    portada.src = pista.portada || '../assets/img/isotipo.png';
 
     filas.forEach((f, n) => f.li.classList.toggle('is-current', n === i));
 
