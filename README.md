@@ -1,3 +1,17 @@
+# Portafolio de María Fernanda Cachopo
+
+Sitio publicado en <https://mafercachopo.github.io/>. HTML, CSS y JavaScript con Three.js incluido en el repo, sin build.
+
+| Ruta | Qué es |
+|---|---|
+| `/` | Portafolio: `index.html` y `portafolio/` (`main.js` escena, `objetos.js` proyectos en 3D, `textos.js` inglés y mensajes) |
+| `/chirinos/` | Sitio de Alberto Chirinos. Sus archivos siguen en `assets/` |
+| `/estampado/` | Simulador HMI original |
+
+Para verlo en local: `python -m http.server 5173`.
+
+---
+
 # Alberto Chirinos — Landing
 
 Página de una sola pantalla para Alberto Chirinos (crecimiento humano y
